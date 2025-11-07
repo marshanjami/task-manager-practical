@@ -1,0 +1,150 @@
+/* Minimal, clean styling for the lab */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  background: #fafafa;
+  color: #222;
+}
+.container {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+header h1 { margin: 0 0 0.25rem; font-size: 2rem; }
+.subtitle { margin: 0 0 1rem; color: #555; }
+.add-task form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+}
+#taskInput {
+  padding: 0.75rem 0.85rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+#deadlineInput {
+  padding: 0.75rem 0.85rem;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  min-width: 200px;
+}
+#addBtn, .secondary {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #222;
+  background: #222;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.secondary {
+  border-color: #888;
+  background: #fff;
+  color: #333;
+}
+
+/* Search filter section */
+.search-filter {
+  margin: 1rem 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+#searchInput {
+  flex: 1;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+#searchCount {
+  color: #555;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.filters {
+  margin: 0.5rem 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+#filterGroup button {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+#filterGroup button.active { border-color: #222; font-weight: 600; }
+.list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+.task .left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+}
+.task .title {
+  line-height: 1.4;
+  word-break: break-word;
+  cursor: text;
+  flex: 1;
+}
+.task.done .title { text-decoration: line-through; color: #777; }
+
+/* Editing state */
+.task .title.editing {
+  border: 1px solid #4a90e2;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+}
+
+/* Overdue styling */
+.task.overdue {
+  background-color: #fff5f5;
+  border-left: 3px solid #e74c3c;
+}
+.task.overdue .title {
+  color: #c0392b;
+}
+.task.overdue .deadline {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* Deadline display */
+.task .deadline {
+  font-size: 0.8rem;
+  color: #666;
+  margin-left: 0.5rem;
+}
+
+.task button.delete {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.status { margin-top: 0.5rem; color: #555; }
